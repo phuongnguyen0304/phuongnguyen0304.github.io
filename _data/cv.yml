@@ -1,189 +1,176 @@
 cv:
-  name: Albert Einstein
-  label: Scientist
-  email: einstein@example.com
-  location: Princeton, NJ
+  name: Phuong Hoang Nguyen
+  label: Ph.D. Candidate, Department of Architecture and Civil Engineering, Chonnam National University
+  email: hoangphuong030497@gmail.com
+  location: Gwangju, Republic of Korea
+  website: https://phuongnguyen0304.github.io
   image: ""
-  summary: A German-born theoretical physicist, widely ranked among the greatest and most influential scientists of all time
+  summary: >-
+    Ph.D. candidate specializing in high-performance, sustainable fiber-reinforced cementitious and geopolymer composites
+    (ECC and EGC). Experienced in experimental material design, Taguchi robust design, and machine-learning-based mix-design
+    optimization, with 13 co-authored journal articles and reviewing experience for international journals.
 
   social_networks:
-    - network: X
-      username: AlbertEinstein
-    - network: GitHub
-      username: example
+    - network: ORCID
+      username: 0009-0003-0854-7414
+    - network: Google Scholar
+      username: EqxX5rMAAAAJ
+    - network: ResearchGate
+      username: Phuong-Nguyen-227
     - network: LinkedIn
-      username: example
-
-  address:
-    street: 2712 Broadway St
-    city: San Francisco
-    region: California
-    postalCode: CA 94115
-    countryCode: US
+      username: phuong-hoang-nguyen-093b6a350
+    - network: GitHub
+      username: phuongnguyen0304
 
   sections:
     Education:
-      - institution: University of Zurich
-        location: Zurich, Switzerland
-        url: https://www.uzh.ch/
-        area: Physics
-        studyType: PhD
-        start_date: 1900
-        end_date: 1905
-        score: ""
-        courses: "Theory of Relativity"
+      - institution: Chonnam National University
+        location: Gwangju, South Korea
+        url: https://www.jnu.ac.kr/
+        area: Architecture and Civil Engineering
+        studyType: Ph.D.
+        start_date: 2023
+        end_date: 2027
         highlights:
-          - Description 1.
-          - Description 2.
+          - "Thesis: Development of multi-functional sustainable composites and advanced analytical methods for fiber-reinforced composites"
+          - "GPA: 4.40/4.5 (percentage point: 99.0/100)"
 
-      - institution: Eidgenössische Technische Hochschule
-        location: Zurich, Switzerland
-        area: Physics
-        studyType: Federal teaching diploma
-        start_date: 1896
-        end_date: 1900
+      - institution: Chonnam National University
+        location: Gwangju, South Korea
+        url: https://www.jnu.ac.kr/
+        area: Architecture and Civil Engineering
+        studyType: M.Eng.
+        start_date: 2020
+        end_date: 2022
         highlights:
-          - Description 1.
-          - Description 2.
+          - "Thesis: Robust design of fly ash-based engineered geopolymer composites"
+          - "GPA: 4.31/4.5 (percentage point: 98.1/100)"
+
+      - institution: Ho Chi Minh City University of Technology, Vietnam National University
+        location: Ho Chi Minh City, Vietnam
+        url: https://hcmut.edu.vn/
+        area: Civil and Industrial Construction Engineering
+        studyType: B.Eng.
+        start_date: 2015
+        end_date: 2019
+        highlights:
+          - "Thesis: High-rise building employing reinforced concrete structures (Commercial center and luxury apartments VINCOM II, Hanoi, Vietnam)"
+          - "GPA: 7.28/10.0"
 
     Experience:
-      - company: Institute for Advanced Study, Princeton University
-        position: Professor of Theoretical Physics
-        location: Princeton University, NJ
-        start_date: 1933
-        end_date: 1955
-        summary: Teaching at Palmer Physical Laboratory (now 302 Frist Campus Center). While not a professor at Princeton, I associated with the physics professors and continued to give lectures on campus.
+      - company: Chonnam National University
+        position: Graduate Research Assistant (Ph.D. candidate)
+        location: Gwangju, South Korea
+        start_date: 2023
+        summary: School of Architecture, Department of Architecture and Civil Engineering.
         highlights:
-          - Relativity
-          - Description 2.
+          - Sustainable high-ductility fiber-reinforced cementitious and geopolymer composites
+          - Interpretable machine learning for multi-objective mix design
 
-      - company: California Institute of Technology
-        position: Visiting Professor
-        location: Pasadena, California, US
-        start_date: 1933
-        end_date: 1933
+      - company: Chonnam National University
+        position: Researcher
+        location: Gwangju, South Korea
+        start_date: 2022
+        end_date: 2023
+        summary: School of Architecture, Department of Architecture and Civil Engineering.
         highlights:
-          - Description 1.
-          - Description 2.
+          - Fiber-reinforced concretes
+          - Sustainable and eco-friendly concretes
+          - Analytical optimization for cement-free composites
 
-      - company: Kaiser Wilhelm Institute for Physics
-        position: Director
-        location: Berlin, Germany
-        start_date: 1917
-        end_date: 1933
+      - company: Chonnam National University
+        position: Graduate Research Assistant (M.Eng. student)
+        location: Gwangju, South Korea
+        start_date: 2020
+        end_date: 2022
+        summary: School of Architecture, Department of Architecture and Civil Engineering.
 
-      - company: Karl-Ferdinand University
-        position: Professor of Theoretical Physics
-        location: Prague, Czechoslovakia
-        start_date: 1911
-        end_date: 1917
-
-      - company: University of Zurich
-        position: Associate Professor of Theoretical Physics
-        location: Zurich, Switzerland
-        start_date: 1909
-        end_date: 1911
-
-    Volunteer:
-      - company: People's Climate March
-        position: Lead Organizer
-        location: Zurich, Switzerland
-        start_date: 2014-04-01
-        end_date: 2015-07-01
-        summary: Lead organizer for the New York City branch of the People's Climate March, the largest climate march in history.
+      - company: Simpson Strong-Tie
+        position: Associate Engineer, Structural Design
+        location: Ho Chi Minh City, Vietnam
+        start_date: 2019
+        end_date: 2020
         highlights:
-          - "Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march."
-          - "Men of the year 2014 by Time magazine"
+          - Structural analysis
+          - Steel moment frame design against lateral loads
 
-    Awards:
-      - title: Nobel Prize in Physics
-        authors:
-          - "Royal Swedish Academy of Sciences"
-        date: 1921-11-01
-        awarder: Royal Swedish Academy of Sciences
-        url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
-        summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
+    Honors and Awards:
+      - title: Best GPA Scholarship
+        date: 2027
+        awarder: Chonnam National University
+        summary: Awarded to outstanding graduate students completing the Ph.D. course in 3.5 years with a GPA above 4.3/4.5.
 
-      - title: Max Planck Medal
-        authors:
-          - "German Physical Society"
-        date: 2029
-        awarder: German Physical Society
-        summary: Awarded for outstanding scientific achievement
+      - title: Research Assistant Scholarship
+        date: 2025
+        awarder: Chonnam National University
+        summary: Awarded to outstanding international graduate students for excellent research performance.
 
-    Publications:
-      - title: Zur Elektrodynamik bewegter Körper
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-06-30
-        url: https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies
-        summary: It concerned an interpretation of the Michelson–Morley experiment and the properties of light and time. Special relativity incorporates the principle that the speed of light is the same for all inertial observers regardless of the state of motion of the source.
+      - title: Research Assistant Scholarship (awarded twice)
+        date: 2024
+        awarder: Chonnam National University
+        summary: Awarded to outstanding international graduate students for excellent research performance.
 
-      - title: Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-03-18
-        url: https://de.wikisource.org/wiki/Über_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt
-        summary: In the second paper, he applied the quantum theory to light to explain the photoelectric effect. In particular, he used the idea of light quanta (photons) to explain experimental results, but stressed the importance of the experimental results. The importance of his work on the photoelectric effect earned him the Nobel Prize in Physics in 1921.
+      - title: Best GPA Scholarship
+        date: 2022
+        awarder: Chonnam National University
+        summary: Awarded to outstanding graduate students achieving a GPA above 4.3/4.5 after course completion.
 
-      - title: Die Grundlage der allgemeinen Relativitätstheorie
-        authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1916-03-20
-        url: https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativitätstheorie
-        summary: The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914).
+      - title: Excellent Paper Presentation Award
+        date: 2021
+        awarder: Korea Institute for Structural Maintenance and Inspection
+
+      - title: Research Assistant Scholarship
+        date: 2020
+        awarder: Chonnam National University
+        summary: Awarded to outstanding international graduate students for excellent research performance.
+
+      - title: Strategic Researcher Scholarship (SRS)
+        date: 2020
+        awarder: Chonnam National University
+        summary: Awarded to outstanding international graduate students upon M.Eng. admission.
 
     Skills:
-      - name: Physics
-        level: Master
-        icon: fa-solid fa-hashtag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
+      - name: Research expertise
+        icon: fa-solid fa-flask
+        keywords:
+          - Sustainable high-ductility (bendable) concrete
+          - Impact resistance of high-performance concrete
+          - Robust design optimization of composites
+          - Knowledge-driven design of fiber-reinforced composites
+          - Machine learning and deep learning for mix design
 
-    Languages:
-      - name: German
-        summary: "Native speaker"
+      - name: Programming and data analysis
+        icon: fa-solid fa-code
+        keywords:
+          - Python
+          - MATLAB
+          - Jupyter Notebook
+          - Visual Studio Code
+          - Minitab
+          - Origin
 
-      - name: English
-        summary: "Fluent"
-
-    Interests:
-      - name: Physics
-        icon: fa-solid fa-tag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
+      - name: Structural design and simulation
+        icon: fa-solid fa-building
+        keywords:
+          - AutoCAD
+          - Autodesk Revit
+          - SAP2000
+          - ETABS
+          - Abaqus
 
     Certificates:
-      - name: Machine Learning
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-location-dot
+      - name: "IELTS Academic: overall band 7.0 (no band below 6.5)"
+        date: 2022
+        issuer: British Council
+        icon: fa-solid fa-language
 
-      - name: Quantum Computing
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-tag
+    Conference Presentations:
+      - bullet: "Knowledge-driven sustainable design of fiber-reinforced cementitious composites via interpretable machine learning. **Asia-Korea Conference (AKC)**, Sydney, Australia, 2024."
+      - bullet: "Extremely ductile one-part engineered geopolymer composite under ambient curing condition. **Korea Concrete Institute (KCI) Conference**, Korea, 2025."
+      - bullet: "Effects of various factors on mechanical properties of slag-based engineered cementitious composites. **Korea Concrete Institute (KCI) Conference**, Korea, 2024."
+      - bullet: "Properties of fly ash-based fiber-reinforced composite according to the high temperature curing. **Korea Institute for Structural Maintenance and Inspection (KSMI) Conference**, Korea, 2021."
 
-      - name: Quantum Information
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-envelope
-
-    Projects:
-      - name: Quantum Computing
-        summary: Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.
-        highlights:
-          - Quantum Teleportation
-          - Quantum Cryptography
-        start_date: 2018-01-01
-        end_date: 2018-01-01
-
-    References:
-      - name: Professor John Doe
-        icon: fa-solid fa-laptop
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
-
-      - name: Professor Jane Smith
-        icon: fa-solid fa-thumbtack
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+    Peer Review Service:
+      - bullet: "Cement and Concrete Composites (3 manuscripts)"
+      - bullet: "Journal of Building Engineering (1 manuscript)"
+      - bullet: "Results in Engineering (1 manuscript)"

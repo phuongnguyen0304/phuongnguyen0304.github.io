@@ -2,33 +2,44 @@
 layout: about
 title: about
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
+subtitle: >
+  Ph.D. Candidate &middot; Department of Architecture and Civil Engineering,
+  <a href="https://www.jnu.ac.kr/">Chonnam National University</a>, Gwangju, Republic of Korea
 
 profile:
   align: right
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
   more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
+    <p>School of Architecture</p>
+    <p>Department of Architecture and Civil Engineering</p>
+    <p>Chonnam National University</p>
+    <p>77 Yongbong-ro, Buk-gu, Gwangju 61186, Korea</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
-  enabled: true # includes a list of news items
-  scrollable: true # adds a vertical scroll bar if there are more than 3 news items
-  limit: 5 # leave blank to include all the news in the `_news` folder
+  enabled: false # set to true once dated news items are added to the `_news` folder
+  scrollable: true
+  limit: 5
 
 latest_posts:
-  enabled: true
-  scrollable: true # adds a vertical scroll bar if there are more than 3 new posts items
-  limit: 3 # leave blank to include all the blog posts
+  enabled: false
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+**Phuong Hoang Nguyen** is a Ph.D. candidate in the Department of Architecture and Civil Engineering at Chonnam National University (CNU), Republic of Korea, working in the research group of [Professor Bang Yeon Lee](https://ekvm80.github.io/cmlab/index.html).
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
+His research addresses the design of **high-performance, sustainable fiber-reinforced composites**, in particular **engineered cementitious composites (ECC)** and **engineered geopolymer composites (EGC)**. These strain-hardening materials combine high tensile ductility and multiple micro-cracking with a reduced environmental footprint, achieved through industrial by-products, cement-free binders, and recycled fibers. He integrates experimental material development with **statistical robust design (Taguchi method)** and **interpretable machine learning** in order to rationalize and accelerate mix design.
 
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+**Research highlights**
+
+- Developed **one-part, ambient-cured engineered geopolymer composites** with extremely high tensile ductility and low thermal conductivity, eliminating the need for heat curing and handling of alkaline solutions.
+- Applied the **Taguchi robust design method** to quantify the influence of design factors and to identify optimal mixtures of fly ash-based and slag-based fiber-reinforced composites.
+- Developing a **knowledge-driven design framework based on interpretable machine learning** for multi-objective, sustainable fiber-reinforced composites.
+- Co-authored **13 journal articles** in, among others, _Cement and Concrete Composites_, _Construction and Building Materials_, _Journal of Building Engineering_, _Developments in the Built Environment_, _Ceramics International_, and the _ASCE Journal of Materials in Civil Engineering_.
+- Reviewer for _Cement and Concrete Composites_, _Journal of Building Engineering_, and _Results in Engineering_.
+
+Before his doctoral studies, he received his M.Eng. from Chonnam National University (2022), with a thesis on the robust design of fly ash-based engineered geopolymer composites, and his B.Eng. from Ho Chi Minh City University of Technology, Vietnam National University (2019). He also worked as an Associate Engineer in structural design at Simpson Strong-Tie, Ho Chi Minh City (2019–2020).
+
+**Research interests:** sustainable high-ductility (bendable) concrete &middot; engineered geopolymer and cementitious composites &middot; impact resistance of high-performance concrete &middot; robust design and optimization of composites &middot; machine learning and deep learning for mix design.
