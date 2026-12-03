@@ -17,6 +17,9 @@
   authors: Q.-H. Luong, P. H. Nguyen, S.-E. Park, Y. Y. Kim, H. H. Nguyen, B. Y. Lee
   title: "Ultra-high tensile ductility up to 16.4% in lightweight, ambient-cured geopolymer composites at PE fiber contents of 0.5–1.5 vol%"
   venue: Developments in the Built Environment
+  volume: 28
+  pages: "101095"
+  doi: https://doi.org/10.1016/j.dibe.2026.101095
 
 - key: luong2026synergistic
   type: journal
@@ -24,6 +27,9 @@
   authors: Q.-H. Luong, H. H. Nguyen, P. H. Nguyen, S.-E. Park, H. Nguyen-Cong, Y.-S. Kim, T. Kim, B. Y. Lee
   title: Synergistic enhancement of thermal and mechanical properties in alkali-activated slag composites through silicon carbide-induced densification
   venue: Construction and Building Materials
+  volume: 544
+  pages: "148304"
+  doi: https://doi.org/10.1016/j.conbuildmat.2026.148304
 
 - key: nguyen2026ice
   type: journal
@@ -33,7 +39,7 @@
   venue: Developments in the Built Environment
   volume: 27
   pages: "100972"
-  doi: 10.1016/j.dibe.2026.100972
+  doi: https://doi.org/10.1016/j.dibe.2026.100972
 
 - key: nguyen2026combined
   type: journal
@@ -44,7 +50,7 @@
   venue: Developments in the Built Environment
   volume: 26
   pages: "100938"
-  doi: 10.1016/j.dibe.2026.100938
+  doi: https://doi.org/10.1016/j.dibe.2026.100938
 
 - key: nguyen2026ambient
   type: journal
@@ -56,7 +62,7 @@
   volume: 38
   issue: 4
   pages: "04026063"
-  doi: 10.1061/JMCEE7.MTENG-22099
+  doi: https://doi.org/10.1061/JMCEE7.MTENG-22099
 
 - key: luong2025achieving
   type: journal
@@ -64,6 +70,9 @@
   authors: Q.-H. Luong, H. H. Nguyen, P. H. Nguyen, S.-E. Park, Y. Kim, B. Y. Lee
   title: Achieving ultra-ductility exceeding 13% and cost efficiency with rubberized alkali-activated slag-based cement-free composites
   venue: Developments in the Built Environment
+  volume: 22
+  pages: "100677"
+  doi: https://doi.org/10.1016/j.dibe.2025.100677
 
 - key: nguyen2024crack
   type: journal
@@ -71,6 +80,9 @@
   authors: H. H. Nguyen, P. H. Nguyen, Q.-H. Luong, S.-E. Park, Y. Kim, B. Y. Lee
   title: Crack-healing of cost-effective engineered cementitious composites reinforced by recycled selvage fiber
   venue: Cement and Concrete Composites
+  volume: 154
+  pages: "105776"
+  doi: https://doi.org/10.1016/j.cemconcomp.2024.105776
 
 - key: nguyen2024influential
   type: journal
@@ -79,6 +91,9 @@
   authors: P. H. Nguyen, S.-E. Park, H. H. Nguyen, Y. Kim, B. Y. Lee
   title: Influential factor analysis of slag-based engineered cementitious composites using Taguchi robust method
   venue: Journal of Structural Integrity and Maintenance
+  volume: 9
+  pages: "2317529"
+  doi: https://doi.org/10.1080/24705314.2024.2317529
 
 - key: nguyen2023micromechanical
   type: journal
@@ -86,6 +101,9 @@
   authors: H. H. Nguyen, Q.-H. Luong, P. H. Nguyen, H.-K. Kim, Y. Kim, B. Y. Lee
   title: Micromechanical and mineralogy analyses on extremely ductile engineered geopolymer composites with different activator pretreatments
   venue: Journal of Building Engineering
+  volume: 80
+  pages: "108093"
+  doi: https://doi.org/10.1016/j.jobe.2023.108093
 
 - key: nguyen2023mechanical
   type: journal
@@ -93,6 +111,9 @@
   authors: H. H. Nguyen, P. H. Nguyen, Q.-H. Luong, W. Meng, B. Y. Lee
   title: Mechanical and autogenous healing properties of high-strength and ultra-ductility engineered geopolymer composites reinforced by PE-PVA hybrid fibers
   venue: Cement and Concrete Composites
+  volume: 142
+  pages: "105155"
+  doi: https://doi.org/10.1016/j.cemconcomp.2023.105155
 
 - key: park2023cementless
   type: journal
@@ -100,6 +121,9 @@
   authors: S.-E. Park, J.-I. Choi, H. H. Nguyen, Q.-H. Luong, P. H. Nguyen, B. Y. Lee
   title: Cementless ultra-ductile composites reinforced by polyethylene-based short selvedge fibers for sustainable and resilient infrastructure
   venue: Journal of Building Engineering
+  volume: 68
+  pages: "106198"
+  doi: https://doi.org/10.1016/j.jobe.2023.106198
 
 - key: nguyen2023optimization
   type: journal
@@ -108,6 +132,9 @@
   authors: P. H. Nguyen, H. H. Nguyen, Q.-H. Luong, J. Bolander, B. Y. Lee
   title: Optimization of fly ash-based polyethylene fiber-reinforced engineered cement-free composites with low-density and ultra-ductility using Taguchi robust design method
   venue: Journal of Building Engineering
+  volume: 66
+  pages: "105946"
+  doi: https://doi.org/10.1016/j.jobe.2023.105946
 
 - key: luong2023extremely
   type: journal
@@ -115,8 +142,19 @@
   authors: Q.-H. Luong, H. H. Nguyen, P. H. Nguyen, S.-T. Kang, B. Y. Lee
   title: Extremely-ductile alkali-activated slag-based composite with a tensile strain capacity up to 22%
   venue: Ceramics International
+  volume: 49
+  pages: "12069-12078"
+  doi: https://doi.org/10.1016/j.ceramint.2022.12.057
 
 # ----------------------------- Conference papers -----------------------------
+- key: nguyen2024knowledge
+  type: conference
+  year: 2026
+  authors: P. H. Nguyen, H. H. Nguyen, S.-E. Park, Y.-S. Kim, S.-T. Kang, B. Y. Lee
+  title: Knowledge-driven sustainable design of fiber-reinforced cementitious composites via interpretable machine learning
+  venue: Asia-Korea Conference (AKC)
+  location: Sydney, Australia
+
 - key: nguyen2025extremely
   type: conference
   year: 2025
@@ -124,14 +162,6 @@
   title: Extremely ductile one-part engineered geopolymer composite under ambient curing condition
   venue: Korea Concrete Institute (KCI) Conference
   location: Korea
-
-- key: nguyen2024knowledge
-  type: conference
-  year: 2024
-  authors: P. H. Nguyen, H. H. Nguyen, S.-E. Park, Y.-S. Kim, S.-T. Kang, B. Y. Lee
-  title: Knowledge-driven sustainable design of fiber-reinforced cementitious composites via interpretable machine learning
-  venue: Asia-Korea Conference (AKC)
-  location: Sydney, Australia
 
 - key: nguyen2024effects
   type: conference
