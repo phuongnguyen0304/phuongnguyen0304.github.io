@@ -1,17 +1,30 @@
 <figure class="tension" data-tension>
-  <div class="tension-readout" aria-hidden="true">
+  <div class="tension-readout" aria-live="off">
     <span>Strain <b data-t="strain">0.00</b> %</span>
     <span>Stress <b data-t="stress">0.00</b> MPa</span>
     <span>Cracks <b data-t="cracks">0</b></span>
-    <button type="button" class="tension-replay" data-t="replay" hidden>Replay</button>
   </div>
-  <svg class="tension-specimen" viewBox="0 0 1000 205" role="img" aria-label="Animated three-dimensional specimen under uniaxial tension: many fine cracks form along the gauge length, then one crack localizes and opens">
+  <div class="tension-controls">
+    <button type="button" class="tc-btn tc-play" data-t="play" aria-label="Play the tension test">Play</button>
+    <label class="tc-scrub">
+      <span class="visually-hidden">Strain</span>
+      <input type="range" min="0" max="24" step="0.01" value="0" data-t="scrub" aria-label="Strain, drag to pull the specimen">
+    </label>
+    <div class="tc-zoom" role="group" aria-label="Zoom specimen">
+      <button type="button" class="tc-btn" data-t="zoomout" aria-label="Zoom out">&minus;</button>
+      <span class="tc-zoom-level" data-t="zoomlevel">1&times;</span>
+      <button type="button" class="tc-btn" data-t="zoomin" aria-label="Zoom in">+</button>
+      <button type="button" class="tc-btn tc-reset" data-t="zoomreset">Reset</button>
+    </div>
+  </div>
+  <p class="tension-hint" data-t="hint">Drag the specimen or the curve to pull left and right. Zoom in to inspect the cracks.</p>
+  <svg class="tension-specimen" data-t="specsvg" viewBox="0 0 1000 205" role="img" aria-label="Three-dimensional specimen under uniaxial tension: many fine cracks form along the gauge length, then one crack localizes and opens">
     <g data-t="spec"></g>
+    <g data-t="scalebar" class="ts-scalebar"></g>
   </svg>
   <div class="tension-plots">
-    <svg class="tension-curve" viewBox="0 0 640 330" role="img" aria-label="Tensile stress–strain curves: first cracking near 5 MPa, sawtooth strain hardening to about 7.7 MPa at about 22% strain, then softening">
+    <svg class="tension-curve" data-t="curvesvg" viewBox="0 0 640 330" role="img" aria-label="Tensile stress–strain curve: first cracking near 5 MPa, sawtooth strain hardening to about 7.7 MPa at about 22% strain, then softening">
       <g data-t="axes"></g>
-      <g data-t="ghosts"></g>
       <path class="tc-line" data-t="line"/>
       <circle class="tc-dot" r="5" data-t="dot"/>
     </svg>
@@ -19,7 +32,7 @@
       <g data-t="bars"></g>
     </svg>
   </div>
-  <figcaption class="curve-caption">Animated tension test following the measured tensile response of the composites (strain capacity about 22%). Left: stress–strain curves; each load drop marks a new crack in the specimen above. Right: matrix stress at eight stations along the gauge length: near a crack the fibers carry the load and the matrix stress falls below the applied stress (dashed line). Schematic illustration.</figcaption>
+  <figcaption class="curve-caption">Interactive tension test following the measured tensile response of the composites (strain capacity about 22%). Left: stress–strain curve; each load drop marks a new crack in the specimen above. Right: matrix stress at eight stations along the gauge length: near a crack the fibers carry the load and the matrix stress falls below the applied stress (dashed line). Schematic illustration.</figcaption>
 </figure>
 <script src="{{ '/assets/js/tension-data.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/tension.js' | relative_url }}" defer></script>

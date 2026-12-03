@@ -267,9 +267,25 @@ main { flex: 1 0 auto; }
 .tension { margin: 0; }
 .tension-readout { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; font-size: var(--fs-sm); color: var(--steel); margin-bottom: 0.25rem; }
 .tension-readout b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; display: inline-block; min-width: 2.8em; }
-.tension-replay { margin-left: auto; font: inherit; color: var(--green); background: transparent; border: 1px solid var(--green); border-radius: 3px; padding: 0.3rem 0.85rem; cursor: pointer; }
-.tension-replay:hover { background: var(--surface); }
-.tension-specimen { width: 100%; height: auto; display: block; overflow: visible; }
+.tension-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin: 0.5rem 0 0.25rem; }
+.tc-btn { font: inherit; font-size: 0.95rem; color: var(--green); background: transparent; border: 1px solid var(--green); border-radius: 3px; padding: 0.3rem 0.8rem; min-width: 2.4rem; cursor: pointer; line-height: 1.3; }
+.tc-btn:hover:not(:disabled) { background: var(--surface); }
+.tc-btn:disabled { opacity: 0.4; cursor: default; }
+.tc-play { min-width: 5.2rem; background: var(--green); color: var(--surface); }
+.tc-play:hover { background: var(--green-deep) !important; }
+.tc-scrub { flex: 1 1 14rem; display: flex; align-items: center; }
+.tc-scrub input { width: 100%; accent-color: var(--terra); cursor: ew-resize; }
+.tc-zoom { display: flex; align-items: center; gap: 0.4rem; }
+.tc-zoom-level { min-width: 2.2rem; text-align: center; font-variant-numeric: tabular-nums; color: var(--ink); font-size: 0.95rem; }
+.tension-hint { font-size: var(--fs-sm); color: var(--steel); margin: 0 0 0.25rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tension-specimen { cursor: ew-resize; touch-action: pan-y; border-radius: 2px; }
+.tension-specimen.dragging { cursor: grabbing; }
+.tension-curve { cursor: crosshair; touch-action: pan-y; }
+.ts-el, .ts-edge, .ts-station, .ts-arrow, .ts-sb-line { vector-effect: non-scaling-stroke; }
+.ts-sb-line { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.ts-sb-text { font-family: var(--sans); fill: var(--ink); }
+.tension-specimen { width: 100%; height: auto; display: block; overflow: hidden; background: var(--paper); }
 .tension-plots { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 0.5rem; align-items: start; }
 .tension-curve, .tension-bars { width: 100%; height: auto; display: block; overflow: visible; }
 .ts-front { fill: #D9D5CE; }
@@ -294,7 +310,6 @@ main { flex: 1 0 auto; }
 .tb-nom-label { font-family: var(--sans); font-size: 13px; fill: var(--terra); }
 @media (max-width: 720px) {
   .tension-plots { grid-template-columns: 1fr; gap: 1rem; }
-  .ts-st-label { font-size: 22px; }
   .tension-curve .tc-tick, .tension-curve .tc-label { font-size: 24px; }
   .tension-readout { gap: 0.25rem 1rem; }
 }

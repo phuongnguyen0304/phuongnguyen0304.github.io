@@ -4,12 +4,14 @@
 //   new crack; after the peak a single crack localizes and opens.
 // - Crack openings add up to the real elongation (strain x gauge length).
 // - The bar chart shows matrix stress at 8 stations along the gauge length.
+// - Controls: play/pause, strain slider, drag the specimen or the curve to pull
+//   left/right, and zoom (1x-8x) with panning and a millimetre scale bar.
 (function () {
   var fig = document.querySelector("[data-tension]");
   if (!fig || !window.TENSION_CURVE) return;
 
   var NS = "http://www.w3.org/2000/svg";
-  var CURVE = window.TENSION_CURVE, GHOSTS = window.TENSION_GHOSTS || [];
+  var CURVE = window.TENSION_CURVE;
   var XMAX = 24, SMAX = 10;                       // axis limits (%, MPa)
   var EMAX = Math.min(XMAX, CURVE[CURVE.length - 1][0]);
   var ipk = 0;
@@ -38,7 +40,7 @@
   CURVE.forEach(function (p) { if (p[0] === FIRST) SCR = p[1]; });
 
   // ---------- geometry (oblique projection) ----------
-  var X0 = 70, L = 600, YT = 72, H = 68, YB = YT + H, DX = 34, DY = -26, ROWS = 6, COLS = 60;
+  var X0 = 70, L = 600, YT = 72, H = 68, YB = YT + H, DX = 34, DY = -26, NSEG = 16, COLS = 60;
   // crack positions: each new crack forms in the largest uncracked segment
   var posList = [];
   cracks.forEach(function (c) {
@@ -49,10 +51,15 @@
     c.u = a + gap * (0.5 + (rnd() - 0.5) * 0.5);
     if (a === 0 && posList.length === 0) c.u = L * (0.35 + rnd() * 0.3);
     posList.push(c.u);
-    c.rowf = [];
-    var sum = 0;
-    for (var r = 0; r < ROWS; r++) { var f = 0.55 + rnd() * 0.9; c.rowf.push(f); sum += f; }
-    c.rowf = c.rowf.map(function (f) { return f * ROWS / sum; });
+    // tortuous crack path: lateral offsets and local width factors along the height
+    c.off = []; c.wf = []; var sum = 0, o = 0;
+    for (var r = 0; r <= NSEG; r++) {
+      o = Math.max(-2.2, Math.min(2.2, o + (rnd() - 0.5) * 1.6));
+      c.off.push(o);
+      var f = 0.55 + rnd() * 0.9; c.wf.push(f); sum += f;
+    }
+    c.wf = c.wf.map(function (f) { return f * (NSEG + 1) / sum; });
+    c.toff = [0, (rnd() - 0.5) * 2.4, (rnd() - 0.5) * 2.4, c.off[0]];   // path across the top face
   });
   var loc = cracks.length ? cracks[Math.floor(cracks.length * (0.35 + rnd() * 0.3))] : null;
   var byPos = cracks.slice().sort(function (a, b) { return a.u - b.u; });
@@ -64,11 +71,8 @@
   var top = el("polygon", { class: "ts-top" }, spec);
   var elLines = [];
   for (var j = 1; j < COLS; j++) elLines.push(el("line", { class: "ts-el", y1: YT, y2: YB }, spec));
-  var crackEls = cracks.map(function (c) {
-    return {
-      rows: c.rowf.map(function (f, r) { return el("rect", { class: "ts-crack", y: YT + r * (H / ROWS) + 0.4, height: H / ROWS - 0.8, width: 0 }, spec); }),
-      top: el("polygon", { class: "ts-crack" }, spec)
-    };
+  var crackEls = cracks.map(function () {
+    return { front: el("polygon", { class: "ts-crack" }, spec), top: el("polygon", { class: "ts-crack" }, spec) };
   });
   var edges = el("path", { class: "ts-edge" }, spec);
   var gripR = drawBlock(spec, 0, 52);
@@ -79,7 +83,8 @@
     stLabels.push(el("text", { class: "ts-st-label", "text-anchor": "middle", y: YB + 34 }, spec));
     stLabels[s].textContent = ((s + 0.5) * GAUGE_MM / NST).toFixed(0);
   }
-  el("text", { class: "ts-st-label", x: X0 - 52, y: YB + 34, "text-anchor": "start" }, spec).textContent = "x (mm)";
+  var xmmLabel = el("text", { class: "ts-st-label", x: X0 - 52, y: YB + 34, "text-anchor": "start" }, spec);
+  xmmLabel.textContent = "x (mm)";
 
   function drawBlock(parent, x, w) {
     var g = el("g", {}, parent);
@@ -119,7 +124,6 @@
     return "M" + pts.filter(function (p) { return p[0] <= XMAX; })
       .map(function (p) { return sx(p[0]).toFixed(1) + "," + sy(p[1]).toFixed(1); }).join(" L");
   };
-  GHOSTS.forEach(function (g) { el("path", { class: "tc-ghost", d: pathOf(g) }, q("ghosts")); });
   var line = q("line"), dot = q("dot");
 
   // ---------- build bar chart (matrix stress along the gauge length) ----------
@@ -198,14 +202,27 @@
     cracks.forEach(function (c, k) {
       var x = xAt(c.u - 0.001), wk = w[k];
       var ce = crackEls[k];
-      ce.rows.forEach(function (r, i) {
-        var wr = wk * (1 + (c.rowf[i] - 1) * Math.min(1, 3 / Math.max(wk, 0.01)));   // wide cracks open evenly
-        r.setAttribute("x", x); r.setAttribute("width", e >= c.e ? Math.max(0.9, wr) : 0);
-        if (e >= c.e) r.setAttribute("fill", crackColor(wr));
-      });
-      var wt = e >= c.e ? Math.max(0.9, wk) : 0;
-      ce.top.setAttribute("points", [x, YT, x + wt, YT, x + wt + DX, YT + DY, x + DX, YT + DY].join(" "));
-      if (e >= c.e) ce.top.setAttribute("fill", crackColor(wk));
+      if (e < c.e) { ce.front.setAttribute("points", ""); ce.top.setAttribute("points", ""); return; }
+      var even = Math.min(1, 3 / Math.max(wk, 0.01));      // wide cracks open more evenly
+      var left = [], right = [];
+      for (var i = 0; i <= NSEG; i++) {
+        var yy = YT + (i / NSEG) * H;
+        var wi = Math.max(0.6, wk * (1 + (c.wf[i] - 1) * even));
+        var xc = x + wk / 2 + c.off[i];
+        left.push((xc - wi / 2).toFixed(2) + "," + yy.toFixed(2));
+        right.unshift((xc + wi / 2).toFixed(2) + "," + yy.toFixed(2));
+      }
+      ce.front.setAttribute("points", left.concat(right).join(" "));
+      ce.front.setAttribute("fill", crackColor(wk));
+      // across the top face, from the front edge to the back edge
+      var tl = [], tr = [], wt = Math.max(0.6, wk);
+      for (var j2 = 0; j2 < 4; j2++) {
+        var t2 = j2 / 3, xt = x + wk / 2 + c.toff[j2] + DX * t2, yt2 = YT + DY * t2;
+        tl.push((xt - wt / 2).toFixed(2) + "," + yt2.toFixed(2));
+        tr.unshift((xt + wt / 2).toFixed(2) + "," + yt2.toFixed(2));
+      }
+      ce.top.setAttribute("points", tl.concat(tr).join(" "));
+      ce.top.setAttribute("fill", crackColor(wk));
     });
     placeBlock(gripR, xEnd);
     var ax = xEnd + 52 + DX + 12, ay = YT + H / 2 + DY / 2;
@@ -240,25 +257,117 @@
     nums.cracks.textContent = open.length;
   }
 
-  // ---------- playback ----------
-  var replay = q("replay"), raf = null;
+  // ---------- view (zoom & pan) ----------
+  var svg = q("specsvg"), VBW = 1000, VBH = 205;
+  var view = { z: 1, cx: VBW / 2, cy: VBH / 2 };
+  var ZOOMS = [1, 2, 4, 8], PX_PER_MM = L / GAUGE_MM;
+  var scalebar = q("scalebar");
+  var sbLine = el("path", { class: "ts-sb-line" }, scalebar);
+  var sbText = el("text", { class: "ts-sb-text", "text-anchor": "middle" }, scalebar);
+  function applyView() {
+    var z = view.z, w = VBW / z, h = VBH / z;
+    view.cx = Math.max(w / 2, Math.min(VBW - w / 2, view.cx));
+    view.cy = Math.max(h / 2, Math.min(VBH - h / 2, view.cy));
+    var x = view.cx - w / 2, y = view.cy - h / 2;
+    svg.setAttribute("viewBox", [x, y, w, h].map(function (n) { return n.toFixed(2); }).join(" "));
+    // keep text a constant size on screen
+    var r = svg.getBoundingClientRect();
+    var k = r.width ? w / r.width : 1 / z;            // svg units per screen pixel
+    var fs = (r.width && r.width < 600 ? 11 : 14) * k;
+    stLabels.concat([xmmLabel]).forEach(function (t) { t.style.fontSize = fs + "px"; });
+    // scale bar: pick a round length about 60-110 units on screen
+    var mm = [20, 10, 5, 2, 1, 0.5].filter(function (m) { return m * PX_PER_MM / k <= 110; })[0] || 0.5;
+    var len = mm * PX_PER_MM, bx1 = x + w - 12 * k, bx0 = bx1 - len, byy = y + h - 8 * k;
+    sbLine.setAttribute("d", "M" + bx0 + "," + (byy - 5 * k) + " V" + byy + " H" + bx1 + " V" + (byy - 5 * k));
+    sbText.setAttribute("x", (bx0 + bx1) / 2); sbText.setAttribute("y", byy - 8 * k);
+    sbText.style.fontSize = (12 * k) + "px";
+    sbText.textContent = mm + " mm";
+    scalebar.style.display = z > 1 ? "" : "none";
+    svg.style.touchAction = z > 1 ? "none" : "pan-y";
+    svg.style.cursor = z > 1 ? "grab" : "";
+    q("zoomlevel").textContent = z + "×";
+    q("zoomout").disabled = z === 1; q("zoomin").disabled = z === ZOOMS[ZOOMS.length - 1];
+    q("hint").textContent = z > 1
+      ? "Drag the specimen to move along it. Use the slider or the curve to change the strain."
+      : "Drag the specimen or the curve to pull left and right. Zoom in to inspect the cracks.";
+  }
+  function setZoom(z) {
+    if (view.z === 1 && z > 1) {                     // first zoom: centre on the specimen face
+      view.cx = (X0 + parseFloat(front.getAttribute("points").split(" ")[2])) / 2;
+      view.cy = YT + H / 2;
+    }
+    view.z = z; applyView();
+  }
+  q("zoomin").addEventListener("click", function () { var i = ZOOMS.indexOf(view.z); if (i < ZOOMS.length - 1) setZoom(ZOOMS[i + 1]); });
+  q("zoomout").addEventListener("click", function () { var i = ZOOMS.indexOf(view.z); if (i > 0) setZoom(ZOOMS[i - 1]); });
+  q("zoomreset").addEventListener("click", function () { view = { z: 1, cx: VBW / 2, cy: VBH / 2 }; applyView(); });
+
+  // ---------- current strain, playback and scrubbing ----------
+  var cur = 0, raf = null, playing = false;
+  var playBtn = q("play"), scrub = q("scrub");
+  scrub.max = EMAX.toFixed(2);
+  function setStrain(e) {
+    cur = Math.max(0, Math.min(EMAX, e));
+    render(cur);
+    scrub.value = cur.toFixed(2);
+  }
+  function setPlaying(on) {
+    playing = on;
+    playBtn.textContent = on ? "Pause" : (cur >= EMAX - 1e-6 ? "Replay" : "Play");
+    playBtn.setAttribute("aria-label", on ? "Pause the tension test" : "Play the tension test");
+  }
   function play() {
     cancelAnimationFrame(raf);
-    replay.hidden = true;
-    var t0 = null;
+    if (cur >= EMAX - 1e-6) cur = 0;
+    var e0 = cur, t0 = null;
+    setPlaying(true);
     function step(ts) {
       if (t0 === null) t0 = ts;
-      var k = Math.min(1, (ts - t0) / DURATION);
-      render(k * EMAX);
-      if (k < 1) raf = requestAnimationFrame(step); else replay.hidden = false;
+      var e = e0 + ((ts - t0) / DURATION) * EMAX;
+      setStrain(e);
+      if (e < EMAX && playing) raf = requestAnimationFrame(step); else setPlaying(false);
     }
     raf = requestAnimationFrame(step);
   }
-  replay.addEventListener("click", play);
+  function pause() { cancelAnimationFrame(raf); setPlaying(false); }
+  playBtn.addEventListener("click", function () { if (playing) pause(); else play(); });
+  scrub.addEventListener("input", function () { pause(); setStrain(parseFloat(scrub.value)); });
 
+  // drag on the specimen: pull (zoom 1x) or pan (zoomed in)
+  function svgUnitsPerPx() { var r = svg.getBoundingClientRect(); return (VBW / view.z) / (r.width || 1); }
+  var drag = null;
+  svg.addEventListener("pointerdown", function (ev) {
+    drag = { x: ev.clientX, y: ev.clientY, e: cur, cx: view.cx, cy: view.cy, k: svgUnitsPerPx() };
+    svg.setPointerCapture(ev.pointerId); pause(); svg.classList.add("dragging");
+  });
+  svg.addEventListener("pointermove", function (ev) {
+    if (!drag) return;
+    var dx = (ev.clientX - drag.x) * drag.k, dy = (ev.clientY - drag.y) * drag.k;
+    if (view.z === 1) setStrain(drag.e + (dx / L) * 100);
+    else { view.cx = drag.cx - dx; view.cy = drag.cy - dy; applyView(); }
+  });
+  function endDrag() { drag = null; svg.classList.remove("dragging"); }
+  svg.addEventListener("pointerup", endDrag); svg.addEventListener("pointercancel", endDrag);
+
+  // drag on the stress-strain chart: jump to that strain
+  var csvg = q("curvesvg");
+  function curveStrain(ev) {
+    var pt = csvg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    var p = pt.matrixTransform(csvg.getScreenCTM().inverse());
+    return ((p.x - CX0) / (CX1 - CX0)) * XMAX;
+  }
+  var cdrag = false;
+  csvg.addEventListener("pointerdown", function (ev) { cdrag = true; csvg.setPointerCapture(ev.pointerId); pause(); setStrain(curveStrain(ev)); });
+  csvg.addEventListener("pointermove", function (ev) { if (cdrag) setStrain(curveStrain(ev)); });
+  csvg.addEventListener("pointerup", function () { cdrag = false; });
+  csvg.addEventListener("pointercancel", function () { cdrag = false; });
+
+  // ---------- start ----------
+  applyView();
+  window.addEventListener("resize", applyView);
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce || !("IntersectionObserver" in window)) { render(EMAX); replay.hidden = false; return; }
-  render(0);
+  if (reduce || !("IntersectionObserver" in window)) { setStrain(EMAX); setPlaying(false); return; }
+  setStrain(0);
   var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); play(); } }, { threshold: 0.3 });
   io.observe(fig);
 })();
