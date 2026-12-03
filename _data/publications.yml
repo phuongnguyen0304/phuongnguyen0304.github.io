@@ -19,7 +19,7 @@
   venue: Developments in the Built Environment
   volume: 28
   pages: "101095"
-  DOI: https://doi.org/10.1016/j.dibe.2026.101095
+  doi: 10.1016/j.dibe.2026.101095
 
 - key: luong2026synergistic
   type: journal
@@ -29,7 +29,7 @@
   venue: Construction and Building Materials
   volume: 544
   pages: "148304"
-  DOI: https://doi.org/10.1016/j.conbuildmat.2026.148304
+  doi: 10.1016/j.conbuildmat.2026.148304
 
 - key: nguyen2026ice
   type: journal
@@ -39,7 +39,7 @@
   venue: Developments in the Built Environment
   volume: 27
   pages: "100972"
-  DOI: https://doi.org/10.1016/j.dibe.2026.100972
+  doi: 10.1016/j.dibe.2026.100972
 
 - key: nguyen2026combined
   type: journal
@@ -50,7 +50,7 @@
   venue: Developments in the Built Environment
   volume: 26
   pages: "100938"
-  DOI: https://doi.org/10.1016/j.dibe.2026.100938
+  doi: 10.1016/j.dibe.2026.100938
 
 - key: nguyen2026ambient
   type: journal
@@ -62,7 +62,7 @@
   volume: 38
   issue: 4
   pages: "04026063"
-  DOI: https://doi.org/10.1061/JMCEE7.MTENG-22099
+  doi: 10.1061/JMCEE7.MTENG-22099
 
 - key: luong2025achieving
   type: journal
@@ -72,7 +72,7 @@
   venue: Developments in the Built Environment
   volume: 22
   pages: "100677"
-  DOI: https://doi.org/10.1016/j.dibe.2025.100677
+  doi: 10.1016/j.dibe.2025.100677
 
 - key: nguyen2024crack
   type: journal
@@ -82,7 +82,7 @@
   venue: Cement and Concrete Composites
   volume: 154
   pages: "105776"
-  DOI: https://doi.org/10.1016/j.cemconcomp.2024.105776
+  doi: 10.1016/j.cemconcomp.2024.105776
 
 - key: nguyen2024influential
   type: journal
@@ -93,7 +93,7 @@
   venue: Journal of Structural Integrity and Maintenance
   volume: 9
   pages: "2317529"
-  DOI: https://doi.org/10.1080/24705314.2024.2317529
+  doi: 10.1080/24705314.2024.2317529
 
 - key: nguyen2023micromechanical
   type: journal
@@ -103,7 +103,7 @@
   venue: Journal of Building Engineering
   volume: 80
   pages: "108093"
-  DOI: https://doi.org/10.1016/j.jobe.2023.108093
+  doi: 10.1016/j.jobe.2023.108093
 
 - key: nguyen2023mechanical
   type: journal
@@ -113,7 +113,7 @@
   venue: Cement and Concrete Composites
   volume: 142
   pages: "105155"
-  DOI: https://doi.org/10.1016/j.cemconcomp.2023.105155
+  doi: 10.1016/j.cemconcomp.2023.105155
 
 - key: park2023cementless
   type: journal
@@ -123,7 +123,7 @@
   venue: Journal of Building Engineering
   volume: 68
   pages: "106198"
-  DOI: https://doi.org/10.1016/j.jobe.2023.106198
+  doi: 10.1016/j.jobe.2023.106198
 
 - key: nguyen2023optimization
   type: journal
@@ -134,7 +134,7 @@
   venue: Journal of Building Engineering
   volume: 66
   pages: "105946"
-  DOI: https://doi.org/10.1016/j.jobe.2023.105946
+  doi: 10.1016/j.jobe.2023.105946
 
 - key: luong2023extremely
   type: journal
@@ -144,7 +144,7 @@
   venue: Ceramics International
   volume: 49
   pages: "12069-12078"
-  DOI: https://doi.org/10.1016/j.ceramint.2022.12.057
+  doi: 10.1016/j.ceramint.2022.12.057
 
 # ----------------------------- Conference papers -----------------------------
 - key: nguyen2024knowledge
