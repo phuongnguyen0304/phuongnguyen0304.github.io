@@ -252,10 +252,13 @@
       }
     }
   }
+  // crack openings are scaled so that the mean crack width at the peak equals the measured value
+  var CW_UM = window.TENSION_CRACK_WIDTH_UM || 0;
+  var SCALE_W = CW_UM && cracks.length ? (cracks.length * CW_UM / 1000 * K) / ((PEAK[0] / 100) * L) : 1;
   function openings(e, sigma) {
-    var D = (e / 100) * L;                         // total elongation in px
     var pre = Math.min(e, PEAK[0]);
-    var Dpre = (pre / 100) * L;
+    var Dpre = (pre / 100) * L * SCALE_W;                // total crack opening up to the peak
+    var D = Dpre + (Math.max(0, e - PEAK[0]) / 100) * L;  // after the peak: extra opening goes to one crack
     var weights = cracks.map(function (c) { return pre > c.e ? 1 - Math.exp(-(pre - c.e) / 0.8) : 0; });
     var sw = weights.reduce(function (a, b) { return a + b; }, 0) || 1;
     var w = weights.map(function (a) { return Dpre * a / sw; });
@@ -268,7 +271,7 @@
     return w;
   }
   var wPeak = null;
-  var nums = { strain: q("strain"), stress: q("stress"), cracks: q("cracks"), fibers: q("fibers") };
+  var nums = { strain: q("strain"), stress: q("stress"), cracks: q("cracks"), fibers: q("fibers"), cw: q("cw") };
 
   function render(e) {
     if (!wPeak) wPeak = openings(PEAK[0], PEAK[1]);
@@ -329,13 +332,14 @@
         var xl = edgeL[i0] + (edgeL[i1] - edgeL[i0]) * fr, xr = edgeR[i0] + (edgeR[i1] - edgeR[i0]) * fr;
         var gap = xr - xl, y0 = fb.y, y1 = fb.y + fb.tilt * Math.min(gap, 4);
         var fe = ce.fibers[m];
+        var failed = wkMax >= fb.wr;
+        if (failed) ruptured++;                          // counted whether or not it is drawn
         if (gap < 0.4) { fe.a.setAttribute("d", ""); fe.b.setAttribute("d", ""); return; }
         if (wkMax < fb.wr) {                             // intact: taut fiber spanning the crack (failure is irreversible)
           fe.a.setAttribute("d", "M" + (xl - 0.6).toFixed(2) + "," + y0.toFixed(2) + " L" + (xr + 0.6).toFixed(2) + "," + y1.toFixed(2));
           fe.b.setAttribute("d", "");
           fe.a.setAttribute("class", "ts-fiber");
         } else {                                         // failed: rupture or pull-out
-          ruptured++;
           var cu = fb.curl * Math.min(1, gap / 4);           // keep curled ends inside the crack
           var stub = Math.min(gap * 0.45, 1 + fb.wr * 0.25);
           if (fb.pull) {                                 // pulled out of one face, slack end
@@ -383,6 +387,10 @@
     nums.strain.textContent = e.toFixed(2);
     nums.stress.textContent = sigma.toFixed(2);
     nums.cracks.textContent = open.length;
+    if (nums.cw) {
+      var sumw = 0; cracks.forEach(function (c, k) { if (e >= c.e) sumw += w[k]; });
+      nums.cw.textContent = open.length ? Math.round(sumw / open.length / K * 1000) : 0;
+    }
   }
 
   // ---------- view (zoom & pan) ----------

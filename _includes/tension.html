@@ -3,6 +3,7 @@
     <span>Strain <b data-t="strain">0.00</b> %</span>
     <span>Stress <b data-t="stress">0.00</b> MPa</span>
     <span>Cracks <b data-t="cracks">0</b></span>
+    <span>Mean crack width <b data-t="cw">0</b> µm</span>
     <span>Fibers ruptured or pulled out <b data-t="fibers">0</b></span>
   </div>
   <div class="tension-controls">
@@ -24,7 +25,7 @@
     <g data-t="scalebar" class="ts-scalebar"></g>
   </svg>
   <div class="tension-plots">
-    <svg class="tension-curve" data-t="curvesvg" viewBox="0 0 640 330" role="img" aria-label="Tensile stress–strain curve: first cracking near 5 MPa, sawtooth strain hardening to about 7.7 MPa at about 22% strain, then softening">
+    <svg class="tension-curve" data-t="curvesvg" viewBox="0 0 640 330" role="img" aria-label="Tensile stress–strain curve: first cracking at 4.7 MPa, sawtooth strain hardening to an ultimate tensile strength of 7.63 MPa at a tensile strain capacity of 22.34%, then softening">
       <g data-t="axes"></g>
       <path class="tc-line" data-t="line"/>
       <circle class="tc-dot" r="5" data-t="dot"/>
@@ -33,7 +34,7 @@
       <g data-t="bars"></g>
     </svg>
   </div>
-  <figcaption class="curve-caption">Interactive tension test of a dumbbell specimen (330 mm long; 80 mm gauge length with a 30 × 13 mm section), following the measured tensile response of the composites (strain capacity about 22%). Above: fibers bridge each crack and rupture or pull out as it widens. Left: stress–strain curve; each load drop marks a new crack. Right: matrix stress at eight stations along the gauge length: near a crack the fibers carry the load and the matrix stress falls below the applied stress (dashed line). Schematic illustration.</figcaption>
+  <figcaption class="curve-caption">Interactive tension test of a dumbbell specimen (330 mm long; 80 mm gauge length with a 30 × 13 mm section), based on the measured averages: first cracking strength 4.7 MPa, ultimate tensile strength 7.63 MPa, tensile strain capacity 22.34%, 86.4 cracks with a mean spacing of 0.95 mm and a mean crack width of 212 µm. Above: fibers bridge each crack and rupture or pull out as it widens. Left: stress–strain curve; each load drop marks a new crack. Right: matrix stress at eight stations along the gauge length: near a crack the fibers carry the load and the matrix stress falls below the applied stress (dashed line). Schematic illustration.</figcaption>
 </figure>
 <script src="{{ '/assets/js/tension-data.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/tension.js' | relative_url }}" defer></script>
