@@ -53,3 +53,10 @@ permalink: /cv/
   <div class="cv-item"><p class="cv-when">{{ s.area }}</p><div class="cv-what"><p>{{ s.items }}</p></div></div>
   {%- endfor -%}
 </section>
+
+<section class="cv-section">
+  <h2>Languages</h2>
+  {%- for l in cv.languages -%}
+  <div class="cv-item"><p class="cv-when">{{ l.language }}</p><div class="cv-what"><p>{{ l.level }}</p></div></div>
+  {%- endfor -%}
+</section>

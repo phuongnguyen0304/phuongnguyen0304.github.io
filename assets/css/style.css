@@ -340,13 +340,13 @@ body {
 @media print { body { background-image: none; } }
 
 /* ---------- justified paragraph text (left-aligned again on phones) ---------- */
-.prose p, .hero-statement, .lead, .note, .curve-caption, .topic-summary, .topic-body p {
+.prose p, .hero-statement, .lead, .note, .curve-caption, .topic-summary, .topic-body p, .cv-what p, .cv-what li {
   text-align: justify;
   hyphens: auto;
   -webkit-hyphens: auto;
 }
 @media (max-width: 720px) {
-  .prose p, .hero-statement, .lead, .note, .curve-caption, .topic-summary, .topic-body p {
+  .prose p, .hero-statement, .lead, .note, .curve-caption, .topic-summary, .topic-body p, .cv-what p, .cv-what li {
     text-align: left;
   }
 }

@@ -76,8 +76,14 @@ skills:
     items: Python, MATLAB, Jupyter Notebook, Visual Studio Code, Minitab, Origin
   - area: Structural design and simulation
     items: AutoCAD, Autodesk Revit, SAP2000, ETABS, Abaqus
-  - area: Language
-    items: "Vietnamese: Native speaker<br>English: proficient (IELTS Academic overall band 7.0, no band below 6.5, British Council, 2022)<br>Korean: basic communication"
+
+languages:
+  - language: Vietnamese
+    level: Native speaker
+  - language: English
+    level: "Proficient (IELTS Academic overall band 7.0, no band below 6.5; British Council, 2022)"
+  - language: Korean
+    level: Basic communication
 
 reviewing:
   - journal: Cement and Concrete Composites
