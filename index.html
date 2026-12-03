@@ -14,7 +14,6 @@ body_class: home
         <a class="btn" href="{{ '/publications/' | relative_url }}">View publications</a>
       </p>
       <ul class="link-row hero-links">
-        <li><a href="mailto:{{ pr.email }}">{{ pr.email }}</a></li>
         {%- for l in pr.links -%}<li><a href="{{ l.url }}" rel="me noopener">{{ l.name }}</a></li>{%- endfor -%}
       </ul>
     </div>
