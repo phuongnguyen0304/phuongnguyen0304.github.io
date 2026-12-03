@@ -338,3 +338,16 @@ body {
 .site-footer { background: transparent; }
 .tension-specimen { background: transparent; }
 @media print { body { background-image: none; } }
+
+/* ---------- justified paragraph text (left-aligned again on phones) ---------- */
+.prose p, .hero-statement, .lead, .note, .curve-caption, .topic-summary, .topic-body p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+@media (max-width: 720px) {
+  .prose p, .hero-statement, .lead, .note, .curve-caption, .topic-summary, .topic-body p {
+    text-align: left;
+  }
+}
+.hero-statement { max-width: 46ch; }   /* longer lines justify with smaller gaps */
