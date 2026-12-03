@@ -165,7 +165,7 @@
     stLabels[s].textContent = ((s + 0.5) * GAUGE_MM / NST).toFixed(0);
   }
   var xmmLabel = el("text", { class: "ts-st-label", x: X0 - 14, y: YB + 30, "text-anchor": "end" }, spec);
-  xmmLabel.textContent = "x (mm)";
+  xmmLabel.textContent = "y (mm)";
   var gaugeEnd = X0 + L;
 
   function drawBlock(parent, x, w) {
