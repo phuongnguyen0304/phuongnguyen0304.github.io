@@ -1,0 +1,19 @@
+---
+layout: page
+title: Research
+lead: I develop construction materials with high ductility, self-healing capability and a lower carbon footprint, and I build analytical and optimization methods, from robust design to interpretable machine learning, to design them.
+permalink: /research/
+---
+{%- assign topics = site.research | sort: "order" -%}
+<div class="topic-rows">
+{%- for t in topics -%}
+  <article class="topic-row">
+    <a class="topic-figure" href="{{ t.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ t.image | relative_url }}" alt="" loading="lazy"></a>
+    <div class="topic-body">
+      <h2><a href="{{ t.url | relative_url }}">{{ t.title }}</a></h2>
+      <p>{{ t.summary }}</p>
+      <p class="topic-meta">{{ t.publications | size }} related publication{% if t.publications.size != 1 %}s{% endif %}</p>
+    </div>
+  </article>
+{%- endfor -%}
+</div>

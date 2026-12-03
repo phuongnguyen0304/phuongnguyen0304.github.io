@@ -1,0 +1,150 @@
+# Publications — newest first within each type.
+#
+# Fields:
+#   key       short unique id (used by research pages to list related papers)
+#   type      journal | conference
+#   year      publication year
+#   authors   as printed; "P. H. Nguyen" is highlighted automatically
+#   title, venue, volume, issue, pages, doi, location (optional)
+#   selected  true -> also shown on the home page
+#
+# To add a paper: copy one block, paste it at the top of its group, edit the fields.
+
+# ----------------------------- Journal articles -----------------------------
+- key: luong2026ultra
+  type: journal
+  year: 2026
+  authors: Q.-H. Luong, P. H. Nguyen, S.-E. Park, Y. Y. Kim, H. H. Nguyen, B. Y. Lee
+  title: "Ultra-high tensile ductility up to 16.4% in lightweight, ambient-cured geopolymer composites at PE fiber contents of 0.5–1.5 vol%"
+  venue: Developments in the Built Environment
+
+- key: luong2026synergistic
+  type: journal
+  year: 2026
+  authors: Q.-H. Luong, H. H. Nguyen, P. H. Nguyen, S.-E. Park, H. Nguyen-Cong, Y.-S. Kim, T. Kim, B. Y. Lee
+  title: Synergistic enhancement of thermal and mechanical properties in alkali-activated slag composites through silicon carbide-induced densification
+  venue: Construction and Building Materials
+
+- key: nguyen2026ice
+  type: journal
+  year: 2026
+  authors: H. H. Nguyen, Q.-H. Luong, P. H. Nguyen, Y. Kim, B. Y. Lee
+  title: "Ice-cooled ultra-high performance engineered geopolymer composites for ambient temperature curing: Formulation, properties, and microscale investigation"
+  venue: Developments in the Built Environment
+  volume: 27
+  pages: "100972"
+  doi: 10.1016/j.dibe.2026.100972
+
+- key: nguyen2026combined
+  type: journal
+  year: 2026
+  selected: true
+  authors: P. H. Nguyen, H. H. Nguyen, Q.-H. Luong, S.-E. Park, H. Kim, B. Y. Lee
+  title: Combined effect of hybrid PE-PBO fiber reinforcement on the mechanical properties of lightweight fly ash-slag-based engineered geopolymer composites at ambient temperature and after exposure to elevated temperatures
+  venue: Developments in the Built Environment
+  volume: 26
+  pages: "100938"
+  doi: 10.1016/j.dibe.2026.100938
+
+- key: nguyen2026ambient
+  type: journal
+  year: 2026
+  selected: true
+  authors: P. H. Nguyen, H. H. Nguyen, Q.-H. Luong, Y. Kim, B. Y. Lee
+  title: Ambient temperature curing-stimulated one-part engineered geopolymer composites with extremely high ductility and low thermal conductivity
+  venue: Journal of Materials in Civil Engineering (ASCE)
+  volume: 38
+  issue: 4
+  pages: "04026063"
+  doi: 10.1061/JMCEE7.MTENG-22099
+
+- key: luong2025achieving
+  type: journal
+  year: 2025
+  authors: Q.-H. Luong, H. H. Nguyen, P. H. Nguyen, S.-E. Park, Y. Kim, B. Y. Lee
+  title: Achieving ultra-ductility exceeding 13% and cost efficiency with rubberized alkali-activated slag-based cement-free composites
+  venue: Developments in the Built Environment
+
+- key: nguyen2024crack
+  type: journal
+  year: 2024
+  authors: H. H. Nguyen, P. H. Nguyen, Q.-H. Luong, S.-E. Park, Y. Kim, B. Y. Lee
+  title: Crack-healing of cost-effective engineered cementitious composites reinforced by recycled selvage fiber
+  venue: Cement and Concrete Composites
+
+- key: nguyen2024influential
+  type: journal
+  year: 2024
+  selected: true
+  authors: P. H. Nguyen, S.-E. Park, H. H. Nguyen, Y. Kim, B. Y. Lee
+  title: Influential factor analysis of slag-based engineered cementitious composites using Taguchi robust method
+  venue: Journal of Structural Integrity and Maintenance
+
+- key: nguyen2023micromechanical
+  type: journal
+  year: 2023
+  authors: H. H. Nguyen, Q.-H. Luong, P. H. Nguyen, H.-K. Kim, Y. Kim, B. Y. Lee
+  title: Micromechanical and mineralogy analyses on extremely ductile engineered geopolymer composites with different activator pretreatments
+  venue: Journal of Building Engineering
+
+- key: nguyen2023mechanical
+  type: journal
+  year: 2023
+  authors: H. H. Nguyen, P. H. Nguyen, Q.-H. Luong, W. Meng, B. Y. Lee
+  title: Mechanical and autogenous healing properties of high-strength and ultra-ductility engineered geopolymer composites reinforced by PE-PVA hybrid fibers
+  venue: Cement and Concrete Composites
+
+- key: park2023cementless
+  type: journal
+  year: 2023
+  authors: S.-E. Park, J.-I. Choi, H. H. Nguyen, Q.-H. Luong, P. H. Nguyen, B. Y. Lee
+  title: Cementless ultra-ductile composites reinforced by polyethylene-based short selvedge fibers for sustainable and resilient infrastructure
+  venue: Journal of Building Engineering
+
+- key: nguyen2023optimization
+  type: journal
+  year: 2023
+  selected: true
+  authors: P. H. Nguyen, H. H. Nguyen, Q.-H. Luong, J. Bolander, B. Y. Lee
+  title: Optimization of fly ash-based polyethylene fiber-reinforced engineered cement-free composites with low-density and ultra-ductility using Taguchi robust design method
+  venue: Journal of Building Engineering
+
+- key: luong2023extremely
+  type: journal
+  year: 2023
+  authors: Q.-H. Luong, H. H. Nguyen, P. H. Nguyen, S.-T. Kang, B. Y. Lee
+  title: Extremely-ductile alkali-activated slag-based composite with a tensile strain capacity up to 22%
+  venue: Ceramics International
+
+# ----------------------------- Conference papers -----------------------------
+- key: nguyen2025extremely
+  type: conference
+  year: 2025
+  authors: P. H. Nguyen, H. H. Nguyen, B. Y. Lee
+  title: Extremely ductile one-part engineered geopolymer composite under ambient curing condition
+  venue: Korea Concrete Institute (KCI) Conference
+  location: Korea
+
+- key: nguyen2024knowledge
+  type: conference
+  year: 2024
+  authors: P. H. Nguyen, H. H. Nguyen, S.-E. Park, Y.-S. Kim, S.-T. Kang, B. Y. Lee
+  title: Knowledge-driven sustainable design of fiber-reinforced cementitious composites via interpretable machine learning
+  venue: Asia-Korea Conference (AKC)
+  location: Sydney, Australia
+
+- key: nguyen2024effects
+  type: conference
+  year: 2024
+  authors: P. H. Nguyen, S.-E. Park, H. H. Nguyen, B. Y. Lee
+  title: Effects of various factors on mechanical properties of slag-based engineered cementitious composites
+  venue: Korea Concrete Institute (KCI) Conference
+  location: Korea
+
+- key: nguyen2021properties
+  type: conference
+  year: 2021
+  authors: P. H. Nguyen, J.-I. Choi, B. Y. Lee
+  title: Properties of fly ash-based fiber-reinforced composite according to the high temperature curing
+  venue: Korea Institute for Structural Maintenance and Inspection (KSMI) Conference
+  location: Korea

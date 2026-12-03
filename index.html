@@ -1,0 +1,80 @@
+---
+layout: default
+body_class: home
+---
+{%- assign pr = site.data.profile -%}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <h1 class="hero-name">{{ pr.name }}</h1>
+      <p class="hero-role">{{ pr.position }}, {{ pr.department }}<br><a href="{{ pr.university_url }}">{{ pr.university }}</a>, Gwangju, Republic of Korea</p>
+      <p class="hero-statement">{{ pr.statement }}</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="{{ pr.cv_pdf | relative_url }}">Download CV (PDF)</a>
+        <a class="btn" href="{{ '/publications/' | relative_url }}">View publications</a>
+      </p>
+      <ul class="link-row hero-links">
+        <li><a href="mailto:{{ pr.email }}">{{ pr.email }}</a></li>
+        {%- for l in pr.links -%}<li><a href="{{ l.url }}" rel="me noopener">{{ l.name }}</a></li>{%- endfor -%}
+      </ul>
+    </div>
+    <figure class="hero-portrait">
+      <img src="{{ '/assets/img/prof_pic.jpg' | relative_url }}" alt="Portrait of {{ pr.name }}" width="800" height="1000">
+    </figure>
+  </div>
+  <div class="wrap curve-wrap">
+    {% include curve.svg %}
+    <p class="curve-caption">The signature behavior of the composites I develop: instead of failing at the first crack, they keep carrying more load while forming many fine cracks. Schematic based on my tensile test results.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <h2>About</h2>
+    <div class="prose">
+      <p>I am a Ph.D. candidate in the {{ pr.department }} at {{ pr.university }} (CNU), Republic of Korea, working in the research group of <a href="{{ pr.advisor.url }}">{{ pr.advisor.name }}</a>.</p>
+      <p>My research addresses the design of high-performance, sustainable fiber-reinforced composites, in particular engineered cementitious composites (ECC) and engineered geopolymer composites (EGC). These strain-hardening materials combine high tensile ductility and multiple micro-cracking with a reduced environmental footprint, achieved through industrial by-products, cement-free binders and recycled fibers. I integrate experimental material development with statistical robust design (the Taguchi method) and interpretable machine learning in order to rationalize and accelerate mix design.</p>
+      <p>Before my doctoral studies, I received my M.Eng. from CNU (2022) and my B.Eng. from Ho Chi Minh City University of Technology, Vietnam National University (2019), and worked as an associate structural design engineer at Simpson Strong-Tie (2019–2020).</p>
+      <p class="note">{{ pr.availability }} <a href="{{ '/contact/' | relative_url }}">Get in touch</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <h2>At a glance</h2>
+    <dl class="facts">
+      <div><dt>Journal articles</dt><dd>13 co-authored, including 4 as first author, in <em>Cement and Concrete Composites</em>, <em>Construction and Building Materials</em>, <em>Journal of Building Engineering</em>, <em>Developments in the Built Environment</em>, <em>Ceramics International</em> and the <em>ASCE Journal of Materials in Civil Engineering</em></dd></div>
+      <div><dt>Methods</dt><dd>Mix design and mechanical testing of ECC/EGC, uniaxial tension and drop-weight impact, Taguchi robust design, machine learning in Python</dd></div>
+      <div><dt>Peer review</dt><dd><em>Cement and Concrete Composites</em>, <em>Journal of Building Engineering</em>, <em>Results in Engineering</em></dd></div>
+      <div><dt>Recognition</dt><dd>Best GPA Scholarships (2022, 2027), Research Assistant Scholarships, Excellent Paper Presentation Award (KSMI, 2021)</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <h2>Research</h2>
+    <div>
+      <ul class="topic-list">
+      {%- assign topics = site.research | sort: "order" -%}
+      {%- for t in topics -%}
+        <li><a href="{{ t.url | relative_url }}"><span class="topic-title">{{ t.title }}</span><span class="topic-summary">{{ t.summary }}</span></a></li>
+      {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap two-col">
+    <h2>Selected publications</h2>
+    <div>
+      <ol class="pub-list">
+        {%- assign sel = site.data.publications | where: "selected", true -%}
+        {%- for p in sel -%}{% include pub.html p=p %}{%- endfor -%}
+      </ol>
+      <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+    </div>
+  </div>
+</section>

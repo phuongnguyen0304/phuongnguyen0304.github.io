@@ -1,9 +1,0 @@
-# Co-author names in _bibliography/papers.bib that should link to a web page.
-# Keys are lowercase last names; "firstname" lists the spellings used in the .bib file.
-"lee":
-  - firstname: ["Bang Yeon", "B. Y."]
-    url: https://ekvm80.github.io/cmlab/index.html
-
-"nguyen":
-  - firstname: ["Huy Hoang", "H. H."]
-    url: https://www.huy-cbm.com/

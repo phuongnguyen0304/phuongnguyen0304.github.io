@@ -1,0 +1,20 @@
+---
+layout: page
+title: Contact
+permalink: /contact/
+---
+{%- assign pr = site.data.profile -%}
+<div class="contact-grid">
+  <figure class="contact-portrait"><img src="{{ '/assets/img/prof_pic_formal.jpg' | relative_url }}" alt="Portrait of {{ pr.name }}" width="700" height="700" loading="lazy"></figure>
+  <div class="prose">
+    <p class="lead">{{ pr.availability }} Email is the best way to reach me.</p>
+    <p class="contact-email"><a href="mailto:{{ pr.email }}">{{ pr.email }}</a></p>
+    <h2>Address</h2>
+    <p>{{ pr.name }}<br>{{ pr.school }}, {{ pr.department }}<br>{{ pr.university }}<br>{{ pr.address }}</p>
+    <p>Telephone available on request.</p>
+    <h2>Profiles</h2>
+    <ul class="link-row">{%- for l in pr.links -%}<li><a href="{{ l.url }}" rel="me noopener">{{ l.name }}</a></li>{%- endfor -%}</ul>
+    <h2>Doctoral advisor</h2>
+    <p><a href="{{ pr.advisor.url }}">{{ pr.advisor.name }}</a>, {{ pr.department }}, {{ pr.university }}</p>
+  </div>
+</div>

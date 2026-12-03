@@ -1,0 +1,55 @@
+---
+layout: page
+title: Curriculum vitae
+permalink: /cv/
+---
+{%- assign cv = site.data.cv -%}
+<p class="cv-download"><a class="btn btn-primary" href="{{ site.data.profile.cv_pdf | relative_url }}">Download full CV (PDF)</a></p>
+
+<section class="cv-section">
+  <h2>Education</h2>
+  {%- for e in cv.education -%}
+  <div class="cv-item"><p class="cv-when">{{ e.period }}</p><div class="cv-what"><h3>{{ e.degree }}</h3><p class="cv-where">{{ e.institution }}</p>{% if e.details %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}</div></div>
+  {%- endfor -%}
+</section>
+
+<section class="cv-section">
+  <h2>Research and professional experience</h2>
+  {%- for e in cv.experience -%}
+  <div class="cv-item"><p class="cv-when">{{ e.period }}</p><div class="cv-what"><h3>{{ e.role }}</h3><p class="cv-where">{{ e.organization }}</p>{% if e.details %}<ul>{% for d in e.details %}<li>{{ d }}</li>{% endfor %}</ul>{% endif %}</div></div>
+  {%- endfor -%}
+</section>
+
+<section class="cv-section">
+  <h2>Publications</h2>
+  <div class="cv-item"><p class="cv-when">2021 – 2026</p><div class="cv-what"><p>13 journal articles and 4 conference papers. <a href="{{ '/publications/' | relative_url }}">See the full list</a>.</p></div></div>
+</section>
+
+<section class="cv-section">
+  <h2>Conference presentations</h2>
+  {%- assign confs = site.data.publications | where: "type", "conference" -%}
+  {%- for p in confs -%}
+  <div class="cv-item"><p class="cv-when">{{ p.year }}</p><div class="cv-what"><p>{{ p.title }}. <em>{{ p.venue }}</em>, {{ p.location }}.</p></div></div>
+  {%- endfor -%}
+</section>
+
+<section class="cv-section">
+  <h2>Honors and awards</h2>
+  {%- for a in cv.awards -%}
+  <div class="cv-item"><p class="cv-when">{{ a.year }}</p><div class="cv-what"><h3>{{ a.title }}</h3><p class="cv-where">{{ a.by }}{% if a.note %}. {{ a.note }}{% endif %}</p></div></div>
+  {%- endfor -%}
+</section>
+
+<section class="cv-section">
+  <h2>Peer review</h2>
+  {%- for r in cv.reviewing -%}
+  <div class="cv-item"><p class="cv-when">{{ r.count }} manuscript{% if r.count != 1 %}s{% endif %}</p><div class="cv-what"><p><em>{{ r.journal }}</em></p></div></div>
+  {%- endfor -%}
+</section>
+
+<section class="cv-section">
+  <h2>Skills</h2>
+  {%- for s in cv.skills -%}
+  <div class="cv-item"><p class="cv-when">{{ s.area }}</p><div class="cv-what"><p>{{ s.items }}</p></div></div>
+  {%- endfor -%}
+</section>

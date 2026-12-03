@@ -1,0 +1,7 @@
+{%- comment -%} Renders one publication. Pass: p=publication {%- endcomment -%}
+{%- assign me = '<strong class="me">P. H. Nguyen</strong>' -%}
+<li class="pub" data-type="{{ include.p.type }}" data-search="{{ include.p.title | downcase | escape }} {{ include.p.authors | downcase }} {{ include.p.venue | downcase }} {{ include.p.year }}">
+  <p class="pub-title">{% if include.p.doi %}<a href="https://doi.org/{{ include.p.doi }}">{{ include.p.title }}</a>{% else %}{{ include.p.title }}{% endif %}</p>
+  <p class="pub-authors">{{ include.p.authors | replace: 'P. H. Nguyen', me }}</p>
+  <p class="pub-venue"><em>{{ include.p.venue }}</em>{% if include.p.volume %}, {{ include.p.volume }}{% if include.p.issue %}({{ include.p.issue }}){% endif %}{% endif %}{% if include.p.pages %}, {{ include.p.pages }}{% endif %}{% if include.p.location %}, {{ include.p.location }}{% endif %}, {{ include.p.year }}.{% if include.p.doi %} <a class="doi" href="https://doi.org/{{ include.p.doi }}">doi:{{ include.p.doi }}</a>{% endif %}</p>
+</li>

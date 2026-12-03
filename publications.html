@@ -1,0 +1,37 @@
+---
+layout: page
+title: Publications
+lead: Journal articles and conference papers, newest first. Citation metrics are on Google Scholar.
+permalink: /publications/
+---
+{%- assign journals = site.data.publications | where: "type", "journal" -%}
+{%- assign confs = site.data.publications | where: "type", "conference" -%}
+<div class="pub-tools" role="search">
+  <label for="pub-search">Search publications</label>
+  <input id="pub-search" type="search" placeholder="Title, co-author, journal or year" autocomplete="off">
+  <p class="pub-count" aria-live="polite"></p>
+</div>
+<p class="profile-links"><a href="https://scholar.google.com/citations?user=EqxX5rMAAAAJ&hl=en">Google Scholar</a> <a href="https://orcid.org/0009-0003-0854-7414">ORCID</a> <a href="https://www.researchgate.net/profile/Phuong-Nguyen-227">ResearchGate</a></p>
+
+<section class="pub-section">
+  <h2>Journal articles <span class="count">({{ journals.size }})</span></h2>
+  {%- assign groups = journals | group_by: "year" -%}
+  {%- for g in groups -%}
+  <div class="year-group">
+    <h3 class="year">{{ g.name }}</h3>
+    <ol class="pub-list">{%- for p in g.items -%}{% include pub.html p=p %}{%- endfor -%}</ol>
+  </div>
+  {%- endfor -%}
+</section>
+
+<section class="pub-section">
+  <h2>Conference papers <span class="count">({{ confs.size }})</span></h2>
+  {%- assign groups = confs | group_by: "year" -%}
+  {%- for g in groups -%}
+  <div class="year-group">
+    <h3 class="year">{{ g.name }}</h3>
+    <ol class="pub-list">{%- for p in g.items -%}{% include pub.html p=p %}{%- endfor -%}</ol>
+  </div>
+  {%- endfor -%}
+</section>
+<p class="pub-empty" hidden>No publications match your search. Try a shorter word, such as a journal name or a year.</p>

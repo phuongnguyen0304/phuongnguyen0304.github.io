@@ -1,8 +1,0 @@
-github_users:
-  - phuongnguyen0304
-
-repo_description_lines_max: 2
-
-# Add public research repositories here (format: username/repository), then
-# remove "_pages/repositories.md" from the exclude list in _config.yml to show the page.
-github_repos: []

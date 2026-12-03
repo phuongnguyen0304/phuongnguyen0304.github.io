@@ -1,0 +1,36 @@
+# Basic information shown in the header, home page, contact page and footer.
+name: Phuong Hoang Nguyen
+position: Ph.D. Candidate
+department: Department of Architecture and Civil Engineering
+school: School of Architecture
+university: Chonnam National University
+university_url: https://www.jnu.ac.kr/
+address: 77 Yongbong-ro, Buk-gu, Gwangju 61186, Republic of Korea
+email: hoangphuong030497@gmail.com
+cv_pdf: /assets/pdf/CV_Phuong_Hoang_Nguyen.pdf
+
+advisor:
+  name: Professor Bang Yeon Lee
+  url: https://ekvm80.github.io/cmlab/index.html
+
+# One-sentence research statement shown in the home-page hero.
+statement: >-
+  I design ductile, low-carbon fiber-reinforced composites (engineered cementitious and
+  geopolymer composites) and use robust design and interpretable machine learning to
+  make their mix design faster and more reliable.
+
+availability: >-
+  I am open to postdoctoral research positions in sustainable construction materials and
+  data-driven material design.
+
+links:
+  - name: Google Scholar
+    url: https://scholar.google.com/citations?user=EqxX5rMAAAAJ&hl=en
+  - name: ORCID
+    url: https://orcid.org/0009-0003-0854-7414
+  - name: ResearchGate
+    url: https://www.researchgate.net/profile/Phuong-Nguyen-227
+  - name: LinkedIn
+    url: https://www.linkedin.com/in/phuong-hoang-nguyen-093b6a350/
+  - name: GitHub
+    url: https://github.com/phuongnguyen0304

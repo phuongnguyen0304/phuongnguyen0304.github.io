@@ -1,176 +1,86 @@
-cv:
-  name: Phuong Hoang Nguyen
-  label: Ph.D. Candidate, Department of Architecture and Civil Engineering, Chonnam National University
-  email: hoangphuong030497@gmail.com
-  location: Gwangju, Republic of Korea
-  website: https://phuongnguyen0304.github.io
-  image: ""
-  summary: >-
-    Ph.D. candidate specializing in high-performance, sustainable fiber-reinforced cementitious and geopolymer composites
-    (ECC and EGC). Experienced in experimental material design, Taguchi robust design, and machine-learning-based mix-design
-    optimization, with 13 co-authored journal articles and reviewing experience for international journals.
+# Data for the CV page. Keep the indentation exactly as shown (spaces, no tabs).
 
-  social_networks:
-    - network: ORCID
-      username: 0009-0003-0854-7414
-    - network: Google Scholar
-      username: EqxX5rMAAAAJ
-    - network: ResearchGate
-      username: Phuong-Nguyen-227
-    - network: LinkedIn
-      username: phuong-hoang-nguyen-093b6a350
-    - network: GitHub
-      username: phuongnguyen0304
+education:
+  - degree: Ph.D., Architecture and Civil Engineering
+    institution: Chonnam National University, Gwangju, Korea
+    period: 2023 – 2027 (expected)
+    details:
+      - "Thesis: Development of multi-functional sustainable composites and advanced analytical methods for fiber-reinforced composites"
+      - "GPA: 4.40 / 4.5 (99.0 / 100)"
+  - degree: M.Eng., Architecture and Civil Engineering
+    institution: Chonnam National University, Gwangju, Korea
+    period: 2020 – 2022
+    details:
+      - "Thesis: Robust design of fly ash-based engineered geopolymer composites"
+      - "GPA: 4.31 / 4.5 (98.1 / 100)"
+  - degree: B.Eng., Civil and Industrial Construction Engineering
+    institution: Ho Chi Minh City University of Technology, Vietnam National University
+    period: 2015 – 2019
+    details:
+      - "Thesis: High-rise building employing reinforced concrete structures (VINCOM II commercial center and apartments, Hanoi)"
+      - "GPA: 7.28 / 10.0"
 
-  sections:
-    Education:
-      - institution: Chonnam National University
-        location: Gwangju, South Korea
-        url: https://www.jnu.ac.kr/
-        area: Architecture and Civil Engineering
-        studyType: Ph.D.
-        start_date: 2023
-        end_date: 2027
-        highlights:
-          - "Thesis: Development of multi-functional sustainable composites and advanced analytical methods for fiber-reinforced composites"
-          - "GPA: 4.40/4.5 (percentage point: 99.0/100)"
+experience:
+  - role: Graduate Research Assistant (Ph.D.)
+    organization: Department of Architecture and Civil Engineering, Chonnam National University
+    period: 2023 – present
+    details:
+      - Sustainable high-ductility fiber-reinforced cementitious and geopolymer composites
+      - Interpretable machine learning for multi-objective mix design
+  - role: Researcher
+    organization: Department of Architecture and Civil Engineering, Chonnam National University
+    period: 2022 – 2023
+    details:
+      - Fiber-reinforced and eco-friendly concretes; analytical optimization of cement-free composites
+  - role: Graduate Research Assistant (M.Eng.)
+    organization: Department of Architecture and Civil Engineering, Chonnam National University
+    period: 2020 – 2022
+  - role: Associate Engineer, Structural Design
+    organization: Simpson Strong-Tie, Ho Chi Minh City, Vietnam
+    period: 2019 – 2020
+    details:
+      - Structural analysis; steel moment frame design against lateral loads
 
-      - institution: Chonnam National University
-        location: Gwangju, South Korea
-        url: https://www.jnu.ac.kr/
-        area: Architecture and Civil Engineering
-        studyType: M.Eng.
-        start_date: 2020
-        end_date: 2022
-        highlights:
-          - "Thesis: Robust design of fly ash-based engineered geopolymer composites"
-          - "GPA: 4.31/4.5 (percentage point: 98.1/100)"
+awards:
+  - year: 2027
+    title: Best GPA Scholarship
+    by: Chonnam National University
+    note: Ph.D. completed in 3.5 years with a GPA above 4.3 / 4.5
+  - year: 2025
+    title: Research Assistant Scholarship
+    by: Chonnam National University
+  - year: 2024
+    title: Research Assistant Scholarship (awarded twice)
+    by: Chonnam National University
+  - year: 2022
+    title: Best GPA Scholarship
+    by: Chonnam National University
+    note: GPA above 4.3 / 4.5 after M.Eng. course completion
+  - year: 2021
+    title: Excellent Paper Presentation Award
+    by: Korea Institute for Structural Maintenance and Inspection
+  - year: 2020
+    title: Research Assistant Scholarship
+    by: Chonnam National University
+  - year: 2020
+    title: Strategic Researcher Scholarship (SRS)
+    by: Chonnam National University
+    note: Awarded upon M.Eng. admission
 
-      - institution: Ho Chi Minh City University of Technology, Vietnam National University
-        location: Ho Chi Minh City, Vietnam
-        url: https://hcmut.edu.vn/
-        area: Civil and Industrial Construction Engineering
-        studyType: B.Eng.
-        start_date: 2015
-        end_date: 2019
-        highlights:
-          - "Thesis: High-rise building employing reinforced concrete structures (Commercial center and luxury apartments VINCOM II, Hanoi, Vietnam)"
-          - "GPA: 7.28/10.0"
+skills:
+  - area: Research expertise
+    items: Sustainable high-ductility (bendable) concrete; impact resistance of high-performance concrete; robust design optimization; knowledge-driven design of fiber-reinforced composites; machine learning and deep learning for mix design
+  - area: Programming and data analysis
+    items: Python, MATLAB, Jupyter Notebook, Visual Studio Code, Minitab, Origin
+  - area: Structural design and simulation
+    items: AutoCAD, Autodesk Revit, SAP2000, ETABS, Abaqus
+  - area: Language
+    items: "English: IELTS Academic overall band 7.0, no band below 6.5 (British Council, 2022)"
 
-    Experience:
-      - company: Chonnam National University
-        position: Graduate Research Assistant (Ph.D. candidate)
-        location: Gwangju, South Korea
-        start_date: 2023
-        summary: School of Architecture, Department of Architecture and Civil Engineering.
-        highlights:
-          - Sustainable high-ductility fiber-reinforced cementitious and geopolymer composites
-          - Interpretable machine learning for multi-objective mix design
-
-      - company: Chonnam National University
-        position: Researcher
-        location: Gwangju, South Korea
-        start_date: 2022
-        end_date: 2023
-        summary: School of Architecture, Department of Architecture and Civil Engineering.
-        highlights:
-          - Fiber-reinforced concretes
-          - Sustainable and eco-friendly concretes
-          - Analytical optimization for cement-free composites
-
-      - company: Chonnam National University
-        position: Graduate Research Assistant (M.Eng. student)
-        location: Gwangju, South Korea
-        start_date: 2020
-        end_date: 2022
-        summary: School of Architecture, Department of Architecture and Civil Engineering.
-
-      - company: Simpson Strong-Tie
-        position: Associate Engineer, Structural Design
-        location: Ho Chi Minh City, Vietnam
-        start_date: 2019
-        end_date: 2020
-        highlights:
-          - Structural analysis
-          - Steel moment frame design against lateral loads
-
-    Honors and Awards:
-      - title: Best GPA Scholarship
-        date: 2027
-        awarder: Chonnam National University
-        summary: Awarded to outstanding graduate students completing the Ph.D. course in 3.5 years with a GPA above 4.3/4.5.
-
-      - title: Research Assistant Scholarship
-        date: 2025
-        awarder: Chonnam National University
-        summary: Awarded to outstanding international graduate students for excellent research performance.
-
-      - title: Research Assistant Scholarship (awarded twice)
-        date: 2024
-        awarder: Chonnam National University
-        summary: Awarded to outstanding international graduate students for excellent research performance.
-
-      - title: Best GPA Scholarship
-        date: 2022
-        awarder: Chonnam National University
-        summary: Awarded to outstanding graduate students achieving a GPA above 4.3/4.5 after course completion.
-
-      - title: Excellent Paper Presentation Award
-        date: 2021
-        awarder: Korea Institute for Structural Maintenance and Inspection
-
-      - title: Research Assistant Scholarship
-        date: 2020
-        awarder: Chonnam National University
-        summary: Awarded to outstanding international graduate students for excellent research performance.
-
-      - title: Strategic Researcher Scholarship (SRS)
-        date: 2020
-        awarder: Chonnam National University
-        summary: Awarded to outstanding international graduate students upon M.Eng. admission.
-
-    Skills:
-      - name: Research expertise
-        icon: fa-solid fa-flask
-        keywords:
-          - Sustainable high-ductility (bendable) concrete
-          - Impact resistance of high-performance concrete
-          - Robust design optimization of composites
-          - Knowledge-driven design of fiber-reinforced composites
-          - Machine learning and deep learning for mix design
-
-      - name: Programming and data analysis
-        icon: fa-solid fa-code
-        keywords:
-          - Python
-          - MATLAB
-          - Jupyter Notebook
-          - Visual Studio Code
-          - Minitab
-          - Origin
-
-      - name: Structural design and simulation
-        icon: fa-solid fa-building
-        keywords:
-          - AutoCAD
-          - Autodesk Revit
-          - SAP2000
-          - ETABS
-          - Abaqus
-
-    Certificates:
-      - name: "IELTS Academic: overall band 7.0 (no band below 6.5)"
-        date: 2022
-        issuer: British Council
-        icon: fa-solid fa-language
-
-    Conference Presentations:
-      - bullet: "Knowledge-driven sustainable design of fiber-reinforced cementitious composites via interpretable machine learning. **Asia-Korea Conference (AKC)**, Sydney, Australia, 2024."
-      - bullet: "Extremely ductile one-part engineered geopolymer composite under ambient curing condition. **Korea Concrete Institute (KCI) Conference**, Korea, 2025."
-      - bullet: "Effects of various factors on mechanical properties of slag-based engineered cementitious composites. **Korea Concrete Institute (KCI) Conference**, Korea, 2024."
-      - bullet: "Properties of fly ash-based fiber-reinforced composite according to the high temperature curing. **Korea Institute for Structural Maintenance and Inspection (KSMI) Conference**, Korea, 2021."
-
-    Peer Review Service:
-      - bullet: "Cement and Concrete Composites (3 manuscripts)"
-      - bullet: "Journal of Building Engineering (1 manuscript)"
-      - bullet: "Results in Engineering (1 manuscript)"
+reviewing:
+  - journal: Cement and Concrete Composites
+    count: 3
+  - journal: Journal of Building Engineering
+    count: 1
+  - journal: Results in Engineering
+    count: 1
