@@ -282,19 +282,25 @@ main { flex: 1 0 auto; }
 .tension-specimen { cursor: ew-resize; touch-action: pan-y; border-radius: 2px; }
 .tension-specimen.dragging { cursor: grabbing; }
 .tension-curve { cursor: crosshair; touch-action: pan-y; }
-.ts-el, .ts-edge, .ts-station, .ts-arrow, .ts-sb-line { vector-effect: non-scaling-stroke; }
+.ts-edge, .ts-highlight, .ts-station, .ts-arrow, .ts-sb-line { vector-effect: non-scaling-stroke; }
 .ts-sb-line { fill: none; stroke: var(--ink); stroke-width: 1.6; }
 .ts-sb-text { font-family: var(--sans); fill: var(--ink); }
 .tension-specimen { width: 100%; height: auto; display: block; overflow: hidden; background: var(--paper); }
 .tension-plots { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem; margin-top: 0.5rem; align-items: start; }
 .tension-curve, .tension-bars { width: 100%; height: auto; display: block; overflow: visible; }
-.ts-front { fill: #D9D5CE; }
-.ts-top { fill: #E8E5E0; }
-.ts-el { stroke: #C3BDB4; stroke-width: 0.7; }
-.ts-edge { fill: none; stroke: var(--steel); stroke-width: 1.1; }
-.ts-grip { fill: #3A3F3D; }
-.ts-grip-top { fill: #5A605D; }
-.ts-grip-side { fill: #2B2F2E; }
+.ts-front, .ts-top { stroke: none; }
+.ts-shadow { fill: rgba(29, 34, 32, 0.28); }
+.ts-grain { fill: #F3F0EA; opacity: 0.8; }
+.ts-pore { fill: #7D776F; opacity: 0.6; }
+.ts-edge { fill: none; stroke: #8C877F; stroke-width: 1; }
+.ts-highlight { fill: none; stroke: rgba(255, 255, 255, 0.7); stroke-width: 1; }
+.ts-grip { stroke: #23272A; stroke-width: 0.6; }
+.ts-grip-top { fill: #6B726F; }
+.ts-grip-side { fill: #262A29; }
+.ts-bolt { fill: #8A918E; stroke: #2B2F2E; stroke-width: 1.2; }
+.ts-crack { stroke: none; }
+.ts-fiber { fill: none; stroke: #F7F3E6; stroke-width: 0.2; stroke-linecap: round; }
+.ts-fiber-broken { stroke: #E9DFC6; }
 .ts-arrow { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .ts-station { stroke: var(--green); stroke-width: 1.6; }
 .ts-st-label { font-family: var(--sans); font-size: 14px; fill: var(--steel); }

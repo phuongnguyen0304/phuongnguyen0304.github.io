@@ -3,6 +3,7 @@
     <span>Strain <b data-t="strain">0.00</b> %</span>
     <span>Stress <b data-t="stress">0.00</b> MPa</span>
     <span>Cracks <b data-t="cracks">0</b></span>
+    <span>Fibers ruptured or pulled out <b data-t="fibers">0</b></span>
   </div>
   <div class="tension-controls">
     <button type="button" class="tc-btn tc-play" data-t="play" aria-label="Play the tension test">Play</button>
@@ -17,8 +18,8 @@
       <button type="button" class="tc-btn tc-reset" data-t="zoomreset">Reset</button>
     </div>
   </div>
-  <p class="tension-hint" data-t="hint">Drag the specimen or the curve to pull left and right. Zoom in to inspect the cracks.</p>
-  <svg class="tension-specimen" data-t="specsvg" viewBox="0 0 1000 205" role="img" aria-label="Three-dimensional specimen under uniaxial tension: many fine cracks form along the gauge length, then one crack localizes and opens">
+  <p class="tension-hint" data-t="hint">Drag the specimen or the curve to pull left and right. Zoom in to see fibers bridging the cracks.</p>
+  <svg class="tension-specimen" data-t="specsvg" viewBox="0 0 1000 215" role="img" aria-label="Three-dimensional dumbbell specimen (330 mm long, 80 mm gauge length, 30 mm by 13 mm gauge section) under uniaxial tension: fine cracks form only in the gauge length and are bridged by fibers; after the peak one crack localizes, where the fibers rupture or pull out">
     <g data-t="spec"></g>
     <g data-t="scalebar" class="ts-scalebar"></g>
   </svg>
@@ -32,7 +33,7 @@
       <g data-t="bars"></g>
     </svg>
   </div>
-  <figcaption class="curve-caption">Interactive tension test following the measured tensile response of the composites (strain capacity about 22%). Left: stress–strain curve; each load drop marks a new crack in the specimen above. Right: matrix stress at eight stations along the gauge length: near a crack the fibers carry the load and the matrix stress falls below the applied stress (dashed line). Schematic illustration.</figcaption>
+  <figcaption class="curve-caption">Interactive tension test of a dumbbell specimen (330 mm long; 80 mm gauge length with a 30 × 13 mm section), following the measured tensile response of the composites (strain capacity about 22%). Above: fibers bridge each crack and rupture or pull out as it widens. Left: stress–strain curve; each load drop marks a new crack. Right: matrix stress at eight stations along the gauge length: near a crack the fibers carry the load and the matrix stress falls below the applied stress (dashed line). Schematic illustration.</figcaption>
 </figure>
 <script src="{{ '/assets/js/tension-data.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/tension.js' | relative_url }}" defer></script>
